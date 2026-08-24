@@ -14,10 +14,10 @@
     </el-form-item>
     <el-form-item label="平台属性">
       <el-form :inline="true">
-        <el-form-item v-for="(item, index) in attrArr" :key="item.id" :label="item.attrName">
-          <el-select v-model="item.attrIdAndValueId" placeholder="请选择">
+        <el-form-item v-for="item in attrArr" :key="item.id" :label="item.attrName" style="margin-left: 20px;">
+          <el-select v-model="item.attrIdAndValueId" title="请选择" style="width: 100px;" >
             <el-option
-              v-for="(item1, index1) in item.attrValueList"
+              v-for="item1 in item.attrValueList"
               :key="item1.id"
               :label="item1.valueName"
               :value="`${item.id}:${item1.id}`"
@@ -28,8 +28,8 @@
     </el-form-item>
     <el-form-item label="销售属性">
       <el-form :inline="true">
-        <el-form-item v-for="item in saleArr" :key="item.id" :label="item.saleAttrName">
-          <el-select v-model="item.saleAttrValueId" placeholder="请选择">
+        <el-form-item v-for="item in saleArr" :key="item.id" :label="item.saleAttrName" style="margin-left: 20px;">
+          <el-select v-model="item.saleAttrValueId" placeholder="请选择"  style="width: 100px;" >
             <el-option
               v-for="item1 in item.spuSaleAttrValueList"
               :key="item1.id"
@@ -50,7 +50,7 @@
         </el-table-column>
         <el-table-column label="名称" prop="imgName"></el-table-column>
         <el-table-column label="操作">
-          <template #="{ row, $index }">
+          <template #="{ row }">
             <el-button type="primary" size="small" @click="handler(row)">设置默认</el-button>
           </template>
         </el-table-column>
@@ -63,15 +63,16 @@
   </el-form>
 </template>
 <script setup lang="ts">
-import { reqSpuHasSaleAttr, reqSpuImageList, reqAddSku } from '@/api/product/spu'
+import { reqSpuHasSaleAttr, reqSpuImageList, reqAddSku } from '@/assets/api/product/spu/index'
 import type { SkuData } from '@/api/product/spu/type'
 import { reqAttr } from '@/api/product/attr'
 import { ref, reactive } from 'vue'
 import { ElMessage } from 'element-plus'
-
+import { ElTable } from 'element-plus'
 const imgArr = ref<any[]>([])
 const saleArr = ref<any[]>([])
 const attrArr = ref<any[]>([])
+const table = ref<InstanceType<typeof ElTable>>()
 //收集SKU的参数
 let skuParams = reactive<SkuData>({
   //父组件传递过来的数据
@@ -85,7 +86,7 @@ let skuParams = reactive<SkuData>({
   skuDesc: '', //sku的描述
   skuAttrValueList: [
     //平台属性的收集
-  ],
+],
   skuSaleAttrValueList: [
     //销售属性
   ],
@@ -142,7 +143,7 @@ const save = async () => {
     return prev
   }, [])
   //添加SKU的请求
-  let result: any = await reqAddSku(skuParams)
+  let result: any = await reqAddSku(skuParams )
   if (result.code == 200) {
     ElMessage({
       type: 'success',
@@ -159,14 +160,14 @@ const save = async () => {
 }
 //设置默认图片的方法回调
 const handler = (row: any) => {
-  // //点击的时候,全部图片的的复选框不勾选
-  // imgArr.value.forEach((item: any) => {
-  //   table.value.toggleRowSelection(item, false)
-  // })
-  // //选中的图片才勾选
-  // table.value.toggleRowSelection(row, true)
-  // //收集图片地址
-  // skuParams.skuDefaultImg = row.imgUrl
+  //点击的时候,全部图片的的复选框不勾选
+  imgArr.value.forEach((item: any) => {
+    table.value.toggleRowSelection(item, false)
+  })
+  //选中的图片才勾选
+  table.value.toggleRowSelection(row, true)
+  //收集图片地址
+  skuParams.skuDefaultImg = row.imgUrl
 }
 //对外暴露方法
 defineExpose({ initSkuData })
