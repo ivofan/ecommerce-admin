@@ -1,5 +1,53 @@
-# Vue 3 + TypeScript + Vite
+# 电商 B 端运营管理平台（Vue3 + TypeScript）
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+一款面向电商运营及商品管理场景的前端后台管理系统，基于 **Vue3 + TypeScript + Element Plus** 构建，涵盖系统首页、权限管理（用户 / 角色 / 菜单）与商品管理（品牌 / 属性 / SPU / SKU）等核心模块，练习并落地了前后端联调、动态路由鉴权、复杂表单与详情抽屉交互及 Axios 拦截器封装等前端工程实践。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## ✨ 核心功能模块
+
+* **系统首页**：展示当前登录用户信息、系统定位与导航入口，支持侧边栏折叠、刷新、全屏与快捷操作。
+* **权限管理**：
+  * **用户管理**：支持按用户名搜索与重置、分页展示、新增/批量删除、角色分配与用户信息维护。
+  * **角色管理**：支持职位关键字搜索、新增角色、分配权限、编辑与删除。
+  * **菜单管理**：支撑系统菜单与权限配置体系。
+* **商品管理**：
+  * **品牌管理**：支持品牌列表展示、分页与品牌维护。
+  * **属性管理与 SPU 管理**：支持一级/二级/三级分类联动筛选，维护 SPU 基础信息、多图上传与销售属性（如颜色、版本等）配置。
+  * **SKU 管理与详情预览**：支持 SKU 列表查看与分页，点击可打开侧边栏详情抽屉，查看商品名称、描述、价格、平台属性、销售属性及商品图片。
+
+## 🛠 技术栈
+
+* **核心框架**：Vue 3（`<script setup>`）、TypeScript、Vite
+* **路由与状态**：Vue Router、Pinia
+* **UI 组件库**：Element Plus
+* **网络请求**：Axios
+
+## 🖼 页面预览
+
+> 建议在项目根目录新建 `screenshots/` 文件夹存放截图，并保持文件名与下方一致。
+
+### 1. 系统首页
+![系统首页](./screenshots/home.png)
+
+### 2. 权限管理 - 角色管理
+![角色管理](./screenshots/role.png)
+
+### 3. 商品管理 - SPU 管理（分类联动与销售属性配置）
+![SPU管理](./screenshots/spu.png)
+
+### 4. 商品管理 - SKU 管理与详情抽屉
+![SKU管理与详情](./screenshots/sku.png)
+
+## 🚀 本地运行
+
+```bash
+# 1. 克隆项目
+git clone <你的仓库地址>
+
+# 2. 进入项目目录
+cd <你的仓库文件夹名>
+
+# 3. 安装依赖
+pnpm install
+
+# 4. 启动开发服务器
+pnpm run dev
