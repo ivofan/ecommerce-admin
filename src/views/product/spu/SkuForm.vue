@@ -14,8 +14,13 @@
     </el-form-item>
     <el-form-item label="平台属性">
       <el-form :inline="true">
-        <el-form-item v-for="item in attrArr" :key="item.id" :label="item.attrName" style="margin-left: 20px;">
-          <el-select v-model="item.attrIdAndValueId" title="请选择" style="width: 100px;" >
+        <el-form-item
+          v-for="item in attrArr"
+          :key="item.id"
+          :label="item.attrName"
+          style="margin-left: 20px"
+        >
+          <el-select v-model="item.attrIdAndValueId" title="请选择" style="width: 100px">
             <el-option
               v-for="item1 in item.attrValueList"
               :key="item1.id"
@@ -28,8 +33,13 @@
     </el-form-item>
     <el-form-item label="销售属性">
       <el-form :inline="true">
-        <el-form-item v-for="item in saleArr" :key="item.id" :label="item.saleAttrName" style="margin-left: 20px;">
-          <el-select v-model="item.saleAttrValueId" placeholder="请选择"  style="width: 100px;" >
+        <el-form-item
+          v-for="item in saleArr"
+          :key="item.id"
+          :label="item.saleAttrName"
+          style="margin-left: 20px"
+        >
+          <el-select v-model="item.saleAttrValueId" placeholder="请选择" style="width: 100px">
             <el-option
               v-for="item1 in item.spuSaleAttrValueList"
               :key="item1.id"
@@ -86,7 +96,7 @@ let skuParams = reactive<SkuData>({
   skuDesc: '', //sku的描述
   skuAttrValueList: [
     //平台属性的收集
-],
+  ],
   skuSaleAttrValueList: [
     //销售属性
   ],
@@ -143,7 +153,7 @@ const save = async () => {
     return prev
   }, [])
   //添加SKU的请求
-  let result: any = await reqAddSku(skuParams )
+  let result: any = await reqAddSku(skuParams)
   if (result.code == 200) {
     ElMessage({
       type: 'success',
